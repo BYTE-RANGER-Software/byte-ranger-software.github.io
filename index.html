@@ -1,25 +1,162 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!--
+    <comment>
+      <summary>BYTE RANGER Software – Organization landing page</summary>
+      <page-version>1.0.0</page-version>
+      <author>Erek Starwind</author>
+      <last-edit>2025-08-29</last-edit>
+    </comment>
+  -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>BYTE RANGER Software</title>
+  <meta name="description" content="Official landing page of the BYTE RANGER Software GitHub organization." />
+  <meta property="og:title" content="BYTE RANGER Software" />
+  <meta property="og:description" content="Software & Tools – Projects, downloads, and contact." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://byte-ranger-software.github.io/" />
+  <meta property="og:image" content="assets/social-preview.png" />
+  <link rel="icon" href="assets/favicon.png" />
   <style>
-    body { font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Noto Sans",sans-serif; margin: 40px; line-height: 1.6; }
-    header { display:flex; align-items:center; gap:16px; }
-    img { height:64px; }
-    a { text-decoration:none; }
+    :root{
+      --bg:#0b0e12;            /* deep space */
+      --panel:#12161c;         /* card background */
+      --muted:#9aa4b2;         /* subtle text */
+      --text:#e6ebf2;          /* primary text */
+      --silver:#c8ccd4;        /* metallic silver */
+      --accent:#32d0ff;        /* cyber-cyan accent */
+      --accent-2:#7bf1a8;      /* secondary accent */
+      --danger:#ff4d6d;        /* neon red/pink for warnings */
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:radial-gradient(1200px 800px at 20% -10%, rgba(50,208,255,.12), transparent 60%),
+                                        radial-gradient(900px 600px at 120% 20%, rgba(123,241,168,.08), transparent 60%), var(--bg); color:var(--text); font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif}
+    a{color:var(--accent); text-decoration:none}
+    a:hover{opacity:.9}
+    .wrap{max-width:var(--maxw); margin:0 auto; padding:24px}
+    header.site{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0}
+    .brand{display:flex; align-items:center; gap:14px}
+    .brand img{height:44px; width:auto; filter:drop-shadow(0 4px 12px rgba(50,208,255,.25))}
+    .brand .title{font-weight:700; letter-spacing:.3px; color:var(--silver)}
+    .brand .subtitle{color:var(--muted); font-size:.92rem}
+    nav a{margin-left:18px; color:var(--silver)}
+
+    .hero{margin:28px 0 18px; padding:48px; border-radius:var(--radius); background:linear-gradient(180deg, rgba(18,22,28,.8), rgba(18,22,28,.55)); box-shadow:var(--shadow); position:relative; overflow:hidden}
+    .hero h1{font-size: clamp(28px, 4vw, 44px); margin:0 0 10px; color:var(--accent)}
+    .hero p{color:var(--silver); margin:0 0 22px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{padding:12px 16px; border-radius:12px; border:1px solid rgba(200,204,212,.2); background:#0f1319; color:var(--text); transition:background .2s ease}
+    .btn--primary{background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#061016; font-weight:700}
+    .btn:hover{background:rgba(50,208,255,.1)}
+    .btn--primary:hover{opacity:.95}
+
+    .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:18px}
+    .card{background:var(--panel); border:1px solid rgba(200,204,212,.12); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); transition:transform .15s ease, border .2s ease}
+    .card:hover{transform:translateY(-3px); border:1px solid var(--accent)}
+    .card h3{margin:6px 0 8px; font-size:1.15rem; color:var(--accent)}
+    .card p{margin:0 0 12px; color:var(--silver)}
+    .tag{display:inline-block; padding:4px 8px; border-radius:999px; border:1px solid rgba(200,204,212,.2); color:var(--silver); font-size:.8rem; margin-right:6px}
+
+    section{margin:42px 0}
+    section h2{font-size:1.6rem; margin:0 0 12px; color:var(--silver)}
+    .kpi{display:flex; gap:18px; flex-wrap:wrap}
+    .kpi .bubble{background:var(--panel); border:1px solid rgba(200,204,212,.12); border-radius:14px; padding:14px 16px; min-width:150px; transition:transform .15s ease}
+    .kpi .bubble:hover{transform:translateY(-2px); border:1px solid var(--accent-2)}
+    .kpi .bubble b{font-size:1.3rem; color:var(--accent-2)}
+
+    footer{margin:48px 0 18px; color:var(--muted); font-size:.95rem}
+    footer .cols{display:grid; grid-template-columns:1fr; gap:14px}
+    @media (min-width: 780px){ footer .cols{grid-template-columns: 2fr 1fr 1fr}}
+    .small{font-size:.92rem; color:var(--muted)}
+    .sep{height:1px; background:linear-gradient(90deg, rgba(50,208,255,.35), rgba(123,241,168,.0)); border:0; margin:28px 0}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; color:var(--accent)}
   </style>
 </head>
 <body>
-  <header>
-    <img src="assets/logo.png" alt="BYTE RANGER Logo" />
-    <h1>BYTE RANGER Software</h1>
-  </header>
-  <p>Official organization page on GitHub.</p>
-  <ul>
-    <li><a href="https://github.com/BYTE-RANGER-Software">Organization on GitHub</a></li>
-    <!-- Füge hier Links zu wichtigen Repos/Websites ein -->
-  </ul>
+  <div class="wrap">
+    <header class="site">
+      <div class="brand">
+        <img src="assets/logo.png" alt="BYTE RANGER Logo" />
+        <div>
+          <div class="title">BYTE RANGER Software</div>
+          <div class="subtitle">Software · Tools · Retro Games</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Pragmatic software, <span class="mono">clean & performant</span>.</h1>
+      <p>Open-source projects, tools, and small games — developed under the BYTE RANGER Software banner.</p>
+      <div class="cta">
+        <a class="btn btn--primary" href="https://github.com/BYTE-RANGER-Software" target="_blank" rel="noopener">Visit GitHub</a>
+        <a class="btn" href="#projects">Browse projects</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Featured projects</h2>
+      <div class="grid">
+        <!-- Project card 1 -->
+        <article class="card">
+          <span class="tag">Open Source</span>
+          <h3>FoY (fan game)</h3>
+          <p>Community continuation of a classic point‑and‑click adventure.</p>
+          <p><a href="https://github.com/BYTE-RANGER-Software/indy-foy" target="_blank" rel="noopener">Go to repository →</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About BYTE RANGER</h2>
+      <p>BYTE RANGER Software develops components and libraries, bringing together personal and collaborative projects in the retro, tooling, and embedded domains. Focus: clear architecture, solid docs, and reproducible builds.</p>
+      <div class="kpi">
+        <div class="bubble"><b>Open source first</b><br><span class="small">public repos, transparent roadmaps</span></div>
+        <div class="bubble"><b>Lean stack</b><br><span class="small">few dependencies, more control</span></div>
+        <div class="bubble"><b>Docs & CI</b><br><span class="small">README‑first, checks & releases</span></div>
+      </div>
+    </section>
+
+    <hr class="sep"/>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Questions, ideas, or collaboration? Get in touch.</p>
+      <p><a href="mailto:ByteRanger@gmx.de">ByteRanger@gmx.de</a></p>
+      <p class="small">Imprint & privacy: see <a href="#legal">legal notes</a>.</p>
+    </section>
+
+    <footer>
+      <div class="cols">
+        <div>
+          <b>BYTE RANGER Software</b><br/>
+          <span class="small">© <span id="y">2025</span> – Made with ♥ and clean code.</span>
+        </div>
+        <div>
+          <b>Links</b><br/>
+          <a href="https://github.com/BYTE-RANGER-Software" target="_blank" rel="noopener">GitHub</a><br/>
+          <a href="https://byte-ranger-software.github.io/" target="_blank" rel="noopener">Organization page</a>
+        </div>
+        <div id="legal" class="small">
+          <b>Legal</b><br/>
+          <!-- TODO: add imprint/privacy (or link a subpage). -->
+          <a href="#">Imprint</a> · <a href="#">Privacy</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    // auto-update year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
